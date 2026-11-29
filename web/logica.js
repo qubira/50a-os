@@ -2,7 +2,7 @@
 // Hoja: A N.º · B Nombre · C Adicionales · D Total de personas · E Modalidad · F Confirmación · G Observaciones · H celular
 var CONFIG = {
   fecha: '2026-12-11T19:00:00',
-  musica: '/a/vivir-mi-vida.mp3',
+  musica: '/a/words.mp3',
   hoja: '1LUQ8exWlAte9zI2oxrd9SuNDqG85873wbvX_2Z-_9fc',
   urlRespuestas: 'https://script.google.com/macros/s/AKfycbzNULKIt2OstY0uC-CuDzeR-FY889Eg4iU7UBpoN_pGVzIqlyu6yENKQHXwzPSHlrxXIA/exec'
 };
@@ -169,7 +169,7 @@ class Component extends DCLogic {
     const lugar = (n) => n + (n === 1 ? ' lugar' : ' lugares');
     const tocar = () => { this.pausadaPorUsuario = false; this.sonar(); };
     return {
-      car: Object.fromEntries(Object.entries({ retrato: 1, fiestas: 4, paseos: 5, familia: 6, hoy: 2 }).map(([n, total]) => {
+      car: Object.fromEntries(Object.entries({ retrato: 1, fiestas: 4, paseos: 5, familia: 6, hoy: 7 }).map(([n, total]) => {
         const idx = (s.carrusel && s.carrusel[n]) || 0;
         const pon = (i) => this.setState({ carrusel: Object.assign({}, this.state.carrusel || {}, { [n]: i }) });
         return [n, {
