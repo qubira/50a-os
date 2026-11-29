@@ -16,7 +16,7 @@ function doPost(e) {
 }
 
 function clave(x) {
-  return String(x == null ? '' : x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  return String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
 function columna(hoja, encabezados, nombre, crear) {
@@ -76,8 +76,7 @@ function guardar(datos) {
 }
 
 // Para probar desde el editor: elige "probar" en la lista y pulsa Ejecutar.
-// Escribe en la fila N.º 1 (cámbialo si quieres) y luego vuelve a poner "Pendiente de confirmar" a mano.
+// Pone la fecha y hora de apertura en la columna M de la fila N.º 1 (luego bórrala a mano).
 function probar() {
-  guardar({ id: '1', nombre: 'ROFELIA', asiste: true, personas: 1 });
-  guardar({ tipo: 'regalo', id: '1', nombre: 'ROFELIA', regalo: 'Perfume' });
+  guardar({ tipo: 'apertura', id: '1', nombre: 'Rofelia' });
 }
