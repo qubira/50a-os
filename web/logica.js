@@ -102,6 +102,17 @@ class Component extends DCLogic {
         if (/^confirmad/i.test(inv.confirmo)) { const n = parseInt((inv.confirmo.match(/\d+/) || [])[0], 10); Object.assign(cambio, { enviado: true, asiste: 'si', cuantos: n || total }); }
         else if (/^no\b/i.test(inv.confirmo)) Object.assign(cambio, { enviado: true, asiste: 'no' });
         this.setState(cambio);
+        // Marca en la hoja (columna M) la primera vez que el invitado abre su invitación.
+        const colAbrio = (tabla[0] || []).findIndex((h) => /^abrio la invitacion/.test(String(h).normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase()));
+        const yaAbrio = colAbrio >= 0 && String(fila[colAbrio] || '').trim();
+        if (!yaAbrio && !/^(localhost|127\.)/.test(location.hostname)) {
+          let marcado = false; try { marcado = localStorage.getItem('abrio-' + inv.id) === '1'; } catch (e) {}
+          if (!marcado) {
+            fetch(CONFIG.urlRespuestas, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ tipo: 'apertura', id: inv.id, nombre: inv.nombre }) })
+              .then(() => { try { localStorage.setItem('abrio-' + inv.id, '1'); } catch (e) {} }).catch(() => {});
+          }
+        }
       })
       .catch(() => this.setState({ cargado: true, hojaError: true }));
   }

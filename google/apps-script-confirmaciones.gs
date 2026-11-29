@@ -27,6 +27,17 @@ function columna(hoja, encabezados, nombre, crear) {
   return c;
 }
 
+// Columna "Abrió la invitación": la que ya tenga ese título; si no, la M (si está libre); si no, una nueva al final.
+function columnaApertura(hoja, encabezados) {
+  var c = columna(hoja, encabezados, 'Abrió la invitación', false);
+  if (c) return c;
+  if (!String(hoja.getRange(1, 13).getValue()).trim()) {
+    hoja.getRange(1, 13).setValue('Abrió la invitación');
+    return 13;
+  }
+  return columna(hoja, encabezados, 'Abrió la invitación', true);
+}
+
 // La lista de invitados es la pestaña con gid=0 ("Hoja 1"), aunque haya otras pestañas antes (dashboard).
 function hojaInvitados() {
   var libro = SpreadsheetApp.openById(ID_HOJA);
@@ -43,6 +54,13 @@ function guardar(datos) {
   for (var i = 1; i < valores.length; i++) {
     var mismoId = datos.id != null && String(valores[i][0]).trim() === String(datos.id).trim();
     if (!mismoId || clave(valores[i][1]) !== clave(datos.nombre)) continue;
+    if (datos.tipo === 'apertura') {
+      // Primera vez que el invitado abre su enlace: fecha y hora en la columna M ("Abrió la invitación").
+      var cA = columnaApertura(hoja, encabezados);
+      var celda = hoja.getRange(i + 1, cA);
+      if (!celda.getValue()) celda.setValue(new Date()).setNumberFormat('dd/MM/yyyy hh:mm am/pm');
+      return;
+    }
     if (datos.tipo === 'regalo') {
       // El regalo llega aparte, apenas el invitado toca "Lo regalo" (no depende de la confirmación).
       hoja.getRange(i + 1, columna(hoja, encabezados, 'Regalo', true)).setValue(datos.regalo || '');
