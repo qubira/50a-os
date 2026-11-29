@@ -4,7 +4,7 @@ var CONFIG = {
   fecha: '2026-12-11T19:00:00',
   musica: '/a/words.mp3',
   hoja: '1LUQ8exWlAte9zI2oxrd9SuNDqG85873wbvX_2Z-_9fc',
-  urlRespuestas: 'https://script.google.com/macros/s/AKfycbzNULKIt2OstY0uC-CuDzeR-FY889Eg4iU7UBpoN_pGVzIqlyu6yENKQHXwzPSHlrxXIA/exec'
+  urlRespuestas: 'https://script.google.com/macros/s/AKfycbwSjQqicauR0yC58FiBtjdT0yEwKAhvbqxOfUqDpYygCxVeiPssPXGE-Oj80oeeTdxizA/exec'
 };
 
 function idDelEnlace() {
