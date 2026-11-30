@@ -2,7 +2,7 @@
 // Hoja: A N.º · B Nombre · C Adicionales · D Total de personas · E Modalidad · F Confirmación · G Observaciones · H celular
 var CONFIG = {
   fecha: '2026-12-11T19:00:00',
-  musica: '/a/words.mp3',
+  musica: '/a/your-love.mp3',
   hoja: '1LUQ8exWlAte9zI2oxrd9SuNDqG85873wbvX_2Z-_9fc',
   urlRespuestas: 'https://script.google.com/macros/s/AKfycbwSjQqicauR0yC58FiBtjdT0yEwKAhvbqxOfUqDpYygCxVeiPssPXGE-Oj80oeeTdxizA/exec'
 };
