@@ -7,7 +7,7 @@ import composicion as c
 p = sys.argv[1]
 s = open(p, encoding='utf-8').read()
 LINO = '/_blob/86ca6db8fe728776d4360789e4caac66'
-FOTO = '/_blob/5a4fbaf4dd6b78b2e6eda0e233e9d879'
+FOTO = '/_blob/7331a7d3d5619026e8d6c91fbc37c4d3'
 
 
 def one(a, bb):
@@ -59,7 +59,7 @@ s = s.replace('background: radial-gradient(ellipse at 50% 30%, #F3F7EA, #E2EBD1)
 
 # 5) CSS
 css = ('.lino{background-color:#E4EBD6;background-image:url(' + LINO + ');background-size:320px 320px}'
-       '.foto-arco{background:#EDE4E8 url(' + FOTO + ') 70% 0/cover no-repeat}'
+       '.foto-arco{background:#EDE4E8 url(' + FOTO + ') 66% 0/cover no-repeat}'
        '.velo-lino{background:radial-gradient(ellipse 75% 60% at 50% 45%, rgba(228,235,214,0) 55%, rgba(110,125,67,0.28) 100%), linear-gradient(180deg, rgba(214,226,190,0.18), rgba(214,226,190,0) 40%, rgba(63,82,38,0.12)), url(' + LINO + ');background-size:auto, auto, 320px 320px;mix-blend-mode:multiply;opacity:.9}'
        '.bp{transform-box:fill-box;transform-origin:50% 50%}.carta-espera .bp{opacity:0}'
        '.carta-entra .bp{animation:florBrota .9s cubic-bezier(.3,1.5,.5,1) both}'
