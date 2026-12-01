@@ -12,7 +12,7 @@ artboard de **Claude Design**. Publicada en: https://claude.ai/artifact/AdfThCnb
   `/_blob/d192d68e52e97bdb85e09e07087d2468` (quieto) y `/_blob/5f3db68a8fa484e5d626c933cc4b0d73`
   (tira de 56 cuadros, 8×7, 480×406 cada uno).
 - `recursos/fotos/` — fotos subidas al artifact (clases CSS en el `<helmet>`):
-  `portada-jardin.jpg` → `.foto-arco`/`.foto-portada` (`/_blob/1fe5d69bda38aa167273c96b140020a2`); `fondo-portada.jpg` (globos del 50, `/_blob/5a4fbaf4dd6b78b2e6eda0e233e9d879`) → retrato; vista previa de WhatsApp `web/a/portada-og-2.jpg`,
+  `portada-jardin.jpg` → `.foto-arco`/`.foto-portada` (`/_blob/1fe5d69bda38aa167273c96b140020a2`); `fondo-portada.jpg` (globos del 50, `/_blob/5a4fbaf4dd6b78b2e6eda0e233e9d879`) → retrato; vista previa de WhatsApp `web/a/portada-og-3.jpg`,
   Marcos de "Mi historia" = carruseles deslizables (`herramientas/carruseles.py`, lista `FOTOS`):
   retrato, Fiestas, Paseos, En familia y Hoy (2 fotos cada uno); clases `.fx-<marco>-<n>`, índice en `state.carrusel`.
   Los originales están en `../IMAGENES/`. Los óvalos "Infancia"/"Juventud" pasaron a llamarse FIESTAS y PASEOS.
