@@ -1,7 +1,6 @@
 // Recibe las confirmaciones de la invitación y las escribe en la hoja.
-// Hoja: A N.º · B Nombre · C Adicionales · D Total de personas · E Modalidad · F Confirmación · G Observaciones · H celular
-// Escribe en "Confirmación" y en "Regalo" (si esa columna no existe, la crea al final).
 var ID_HOJA = '1LUQ8exWlAte9zI2oxrd9SuNDqG85873wbvX_2Z-_9fc';
+var FORMATO_FECHA = 'dd/MM/yyyy hh:mm am/pm';
 
 function doPost(e) {
   if (!e || !e.postData) return ContentService.createTextOutput('sin datos');
@@ -16,7 +15,7 @@ function doPost(e) {
 }
 
 function clave(x) {
-  return String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  return String(x == null ? '' : x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
 function columna(hoja, encabezados, nombre, crear) {
@@ -27,15 +26,28 @@ function columna(hoja, encabezados, nombre, crear) {
   return c;
 }
 
-// Columna "Abrió la invitación": la que ya tenga ese título; si no, la M (si está libre); si no, una nueva al final.
-function columnaApertura(hoja, encabezados) {
-  var c = columna(hoja, encabezados, 'Abrió la invitación', false);
-  if (c) return c;
-  if (!String(hoja.getRange(1, 13).getValue()).trim()) {
-    hoja.getRange(1, 13).setValue('Abrió la invitación');
-    return 13;
+// Busca una columna por cualquiera de sus títulos; si no existe, usa la columna `fija` si está libre;
+// si tampoco, crea una nueva al final con el primer título.
+function columnaFija(hoja, encabezados, nombres, fija) {
+  for (var k = 0; k < nombres.length; k++) {
+    var c = columna(hoja, encabezados, nombres[k], false);
+    if (c) return c;
   }
-  return columna(hoja, encabezados, 'Abrió la invitación', true);
+  if (!String(hoja.getRange(1, fija).getValue()).trim()) {
+    hoja.getRange(1, fija).setValue(nombres[0]);
+    return fija;
+  }
+  return columna(hoja, encabezados, nombres[0], true);
+}
+
+// Columna M: primera vez que abren la invitación.
+function columnaApertura(hoja, encabezados) {
+  return columnaFija(hoja, encabezados, ['Abrió la invitación'], 13);
+}
+
+// Columna N: última vez que abren la invitación (se actualiza en cada visita).
+function columnaUltimaVista(hoja, encabezados) {
+  return columnaFija(hoja, encabezados, ['Última visualización', 'Ultimo visualizacion', 'Última vez que abrió'], 14);
 }
 
 // La lista de invitados es la pestaña con gid=0 ("Hoja 1"), aunque haya otras pestañas antes (dashboard).
@@ -55,14 +67,17 @@ function guardar(datos) {
     var mismoId = datos.id != null && String(valores[i][0]).trim() === String(datos.id).trim();
     if (!mismoId || clave(valores[i][1]) !== clave(datos.nombre)) continue;
     if (datos.tipo === 'apertura') {
-      // Primera vez que el invitado abre su enlace: fecha y hora en la columna M ("Abrió la invitación").
+      var ahora = new Date();
+      // Primera vez que el invitado abre su enlace: columna M (no se vuelve a cambiar).
       var cA = columnaApertura(hoja, encabezados);
-      var celda = hoja.getRange(i + 1, cA);
-      if (!celda.getValue()) celda.setValue(new Date()).setNumberFormat('dd/MM/yyyy hh:mm am/pm');
+      var primera = hoja.getRange(i + 1, cA);
+      if (!primera.getValue()) primera.setValue(ahora).setNumberFormat(FORMATO_FECHA);
+      // Última vez que lo abre: columna N (se actualiza en cada visita).
+      var cU = columnaUltimaVista(hoja, hoja.getRange(1, 1, 1, hoja.getLastColumn()).getValues()[0]);
+      hoja.getRange(i + 1, cU).setValue(ahora).setNumberFormat(FORMATO_FECHA);
       return;
     }
     if (datos.tipo === 'regalo') {
-      // El regalo llega aparte, apenas el invitado toca "Lo regalo" (no depende de la confirmación).
       hoja.getRange(i + 1, columna(hoja, encabezados, 'Regalo', true)).setValue(datos.regalo || '');
       hoja.getRange(i + 1, columna(hoja, hoja.getRange(1, 1, 1, hoja.getLastColumn()).getValues()[0], 'Regalo elegido el', true)).setValue(new Date());
       return;
@@ -75,8 +90,8 @@ function guardar(datos) {
   }
 }
 
-// Para probar desde el editor: elige "probar" en la lista y pulsa Ejecutar.
-// Pone la fecha y hora de apertura en la columna M de la fila N.º 1 (luego bórrala a mano).
+// Para probar desde el editor: elige "probar" y pulsa Ejecutar.
+// Pone la fecha y hora en la columna M (si está vacía) y en la N de la fila N.º 1 (luego bórralas a mano).
 function probar() {
   guardar({ tipo: 'apertura', id: '1', nombre: 'Rofelia' });
 }
