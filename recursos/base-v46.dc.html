@@ -318,7 +318,7 @@ nav a{color:#3F5226;text-decoration:none}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"fecha":{"editor":"text","default":"2026-12-11T19:00:00","section":"Evento"},"musica":{"editor":"text","default":"/_blob/95c09ea83465813c2b7c0307b45fc37e","section":"Evento"},"familia":{"editor":"text","default":"Pérez García","section":"Invitado"},"cupos":{"editor":"int","default":4,"min":1,"max":20,"section":"Invitado"},"portada":{"editor":"boolean","default":true,"section":"Vista"},"hoja":{"editor":"text","default":"https://docs.google.com/spreadsheets/d/1LUQ8exWlAte9zI2oxrd9SuNDqG85873wbvX_2Z-_9fc/edit?usp=sharing","section":"Invitados"},"urlRespuestas":{"editor":"text","default":"https://script.google.com/macros/s/AKfycbywyCAxe3_eyS3vS77nOZPbLyvg3-2u7XOTAzTJAtafppJJ7rFeuGyGRCzgYE5w6Snz-g/exec","section":"Invitados"},"$preview":{"width":420,"height":6700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"fecha":{"editor":"text","default":"2026-12-11T19:00:00","section":"Evento"},"musica":{"editor":"text","default":"/_blob/95c09ea83465813c2b7c0307b45fc37e","section":"Evento"},"familia":{"editor":"text","default":"Pérez García","section":"Invitado"},"cupos":{"editor":"int","default":4,"min":1,"max":20,"section":"Invitado"},"portada":{"editor":"boolean","default":true,"section":"Vista"},"hoja":{"editor":"text","default":"https://docs.google.com/spreadsheets/d/1LUQ8exWlAte9zI2oxrd9SuNDqG85873wbvX_2Z-_9fc/edit?usp=sharing","section":"Invitados"},"urlRespuestas":{"editor":"text","default":"https://script.google.com/macros/s/AKfycbx1_4NVV5BOWZtv8dh6P72CNYqwgd4aGquaL_PNTdUPKgEYv3OF6UTHztoN7lcxYwWGxQ/exec","section":"Invitados"},"$preview":{"width":420,"height":6700}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
@@ -528,7 +528,7 @@ class Component extends DCLogic {
         if (esSi && personas === 0) { this.setState({ error: true }); return; }
         if (!esSi && lista.length === 0) { this.setState({ error: true }); return; }
         const regaloTxt = Object.keys(s.reservados).filter((k) => s.reservados[k]).map((k) => (regalos.find((r) => r.id === k) || {}).nombre).filter(Boolean).join(', ');
-        const url = String(this.props.urlRespuestas || 'https://script.google.com/macros/s/AKfycbywyCAxe3_eyS3vS77nOZPbLyvg3-2u7XOTAzTJAtafppJJ7rFeuGyGRCzgYE5w6Snz-g/exec').trim();
+        const url = String(this.props.urlRespuestas || 'https://script.google.com/macros/s/AKfycbx1_4NVV5BOWZtv8dh6P72CNYqwgd4aGquaL_PNTdUPKgEYv3OF6UTHztoN7lcxYwWGxQ/exec').trim();
         if (url) {
           const datos = { familia, regalo: regaloTxt, respuestas: lista.map((x) => ({ nombre: x.nombre, asiste: esSi && estaMarcado(x.nombre) })) };
           try { fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) }).catch(() => {}); } catch (err) {}

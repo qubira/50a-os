@@ -50,7 +50,7 @@ Edita `project/Main.dc.html` y publícalo con la herramienta Artifact:
 - La familia sale de `?familia=` (o `#familia=`) en el enlace; si no coincide con la hoja,
   la portada y la tarjeta muestran una lista para elegirla.
 - Confirmaciones: POST (JSON) a la aplicación web de Apps Script (prop `urlRespuestas`):
-  https://script.google.com/macros/s/AKfycbwSjQqicauR0yC58FiBtjdT0yEwKAhvbqxOfUqDpYygCxVeiPssPXGE-Oj80oeeTdxizA/exec
+  https://script.google.com/macros/s/AKfycbx1_4NVV5BOWZtv8dh6P72CNYqwgd4aGquaL_PNTdUPKgEYv3OF6UTHztoN7lcxYwWGxQ/exec
   Implementada como "Ejecutar como: Yo" y acceso "Cualquier persona".
 
 ## Animaciones (todas en CSS/SMIL, sin JS de dibujo)

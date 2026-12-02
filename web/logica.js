@@ -4,7 +4,7 @@ var CONFIG = {
   fecha: '2026-12-11T19:00:00',
   musica: '/a/your-love-2.mp3',
   hoja: '1LUQ8exWlAte9zI2oxrd9SuNDqG85873wbvX_2Z-_9fc',
-  urlRespuestas: 'https://script.google.com/macros/s/AKfycbwSjQqicauR0yC58FiBtjdT0yEwKAhvbqxOfUqDpYygCxVeiPssPXGE-Oj80oeeTdxizA/exec'
+  urlRespuestas: 'https://script.google.com/macros/s/AKfycbx1_4NVV5BOWZtv8dh6P72CNYqwgd4aGquaL_PNTdUPKgEYv3OF6UTHztoN7lcxYwWGxQ/exec'
 };
 
 function idDelEnlace() {
